@@ -3,7 +3,6 @@ APPS ?= colombus annotation mlprofiler colombus-flink
 BUILD ?= false
 
 KNOWN_APPS := colombus annotation mlprofiler colombus-flink caddy wud
-DEV_ONLY_SERVICES := pyflink
 
 NETWORK_dev  := colombus-dev_network
 NETWORK_prod := colombus-net
@@ -25,8 +24,10 @@ endif
 
 SERVICES := $(foreach app,$(APPS),$(SERVICES_$(app)))
 
-ifeq ($(ENV),prod)
-SERVICES := $(filter-out $(DEV_ONLY_SERVICES),$(SERVICES))
+ifneq ($(filter colombus-flink,$(APPS)),)
+export FLINK_GATEWAY_API_URL_PREFIX ?= http://flink_gateway:8000
+else
+export FLINK_GATEWAY_API_URL_PREFIX :=
 endif
 
 ENV_INIT_dev := submodules/colombus/.env:submodules/colombus/.env.sample.dev \
