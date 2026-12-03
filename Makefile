@@ -30,6 +30,12 @@ else
 export FLINK_GATEWAY_API_URL_PREFIX :=
 endif
 
+ifneq ($(filter mlprofiler,$(APPS)),)
+export ML_PROFILER_API_URL_PREFIX ?= http://mlprofiler_api:8081
+else
+export ML_PROFILER_API_URL_PREFIX :=
+endif
+
 ENV_INIT_dev := submodules/colombus/.env:submodules/colombus/.env.sample.dev \
                 submodules/annotation/.env:submodules/annotation/.env.sample.dev \
                 submodules/mlprofiler/docker/.env:submodules/mlprofiler/docker/.env.sample \
