@@ -33,6 +33,7 @@ services:
     ports:
       - "127.0.0.1:3080:3000"
     environment:
+      WUD_WATCHER_LOCAL_WATCHBYDEFAULT: "false"
       WUD_TRIGGER_DOCKER_AUTO_PRUNE: "true"
       WUD_AUTH_ADMIN_USER: ${WUD_ADMIN_USER}
       WUD_AUTH_ADMIN_PASSWORD: ${WUD_ADMIN_PASSWORD}
